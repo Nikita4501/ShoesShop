@@ -1,0 +1,81 @@
+<Window x:Class="ShoesShop.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказы — ShoesShop" Height="700" Width="1080"
+        MinHeight="580" MinWidth="850" WindowStartupLocation="CenterOwner"
+        Icon="Resources/Icon.ico">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Padding="12" BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1" CornerRadius="6" Background="White">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                    <Image Source="Resources/Logo.png" Width="52" Height="52" Stretch="Uniform" />
+                    <StackPanel VerticalAlignment="Center" Margin="10,0,0,0">
+                        <TextBlock Text="SHOES SHOP" FontSize="20" FontWeight="Bold" />
+                        <TextBlock Text="Управление заказами" Foreground="{StaticResource MutedBrush}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="RoleText" HorizontalAlignment="Right" Foreground="{StaticResource MutedBrush}" />
+                        <TextBlock x:Name="UserNameText" HorizontalAlignment="Right" FontWeight="Bold" />
+                    </StackPanel>
+                    <Button Content="Назад к товарам" Click="BackButton_Click" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,12,0,10">
+            <Button x:Name="AddOrderButton" Content="Добавить заказ"
+                    Style="{StaticResource AccentButtonStyle}" Click="AddOrderButton_Click" />
+            <Button x:Name="EditOrderButton" Content="Изменить" Click="EditOrderButton_Click" />
+            <Button x:Name="DeleteOrderButton" Content="Удалить" Click="DeleteOrderButton_Click" />
+        </StackPanel>
+        <ListBox x:Name="OrdersList" Grid.Row="2" BorderThickness="0" Background="Transparent"
+                 HorizontalContentAlignment="Stretch" MouseDoubleClick="OrdersList_MouseDoubleClick">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0,0,0,8" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="BorderThickness" Value="0" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="White" BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1" CornerRadius="5" Padding="12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="180" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ArticleText}" FontWeight="Bold" FontSize="16" />
+                                <TextBlock Text="{Binding StatusText}" Margin="0,3,0,0" />
+                                <TextBlock Text="{Binding PickupPointText}" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding ClientText}" Foreground="{StaticResource MutedBrush}" />
+                                <TextBlock Text="{Binding OrderDateText}" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <Border Grid.Column="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                    CornerRadius="4" Padding="8" VerticalAlignment="Stretch">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Дата выдачи" FontWeight="Bold" HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding DeliveryDateText}" FontSize="16"
+                                               HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock x:Name="OrdersCountText" Grid.Row="3" Margin="2,8,2,0"
+                   Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Right" />
+    </Grid>
+</Window>
